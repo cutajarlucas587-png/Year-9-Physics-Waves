@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 9 Physics: Waves</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand" onclick="showView('home')">
+    <svg viewBox="0 0 24 24"><path d="M2 12c1.5-3 3-5 5-5s3.5 2 5 5 3 5 5 5 3.5-2 5-5"/><path d="M2 12c1.5 3 3 5 5 5s3.5-2 5-5 3-5 5-5 3.5 2 5 5" opacity=".4"/></svg>
+    Waves
+  </div>
+  <div class="nav-links">
+    <a class="nav-link active" onclick="showView('home')">Home</a>
+    <a class="nav-link" onclick="showView('learn')">Learn</a>
+    <a class="nav-link" onclick="showView('calculator')">Calculator</a>
+    <a class="nav-link" onclick="showView('flashcards')">Flashcards</a>
+    <a class="nav-link" onclick="showView('practice')">Practice</a>
+    <a class="nav-link" onclick="showView('mocktest')">Mock Test</a>
+    <a class="nav-link" onclick="showView('revision')">Quick Revision</a>
+  </div>
+  <div class="nav-actions">
+    <button class="search-toggle" onclick="toggleSearch()" aria-label="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    </button>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+      <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar-global" id="globalProgress" style="width:0%"></div>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay" onclick="if(event.target===this)toggleSearch()">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search topics, formulas, definitions..." oninput="handleSearch(this.value)">
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="view-section active" id="view-home">
+<section class="hero">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">Year 9 Physics</div>
+    <h1>Master the Science of Waves</h1>
+    <p>Everything you need to understand waves deeply and ace your exams. Interactive lessons, quizzes, flashcards, and a full mock test — all in one place.</p>
+    <div class="hero-buttons">
+      <button class="btn btn-primary" onclick="showView('learn')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21"/></svg>
+        Start Learning
+      </button>
+      <button class="btn btn-secondary" onclick="showView('practice')">Practice Questions</button>
+      <button class="btn btn-secondary" onclick="showView('revision')">Quick Revision</button>
+      <button class="btn btn-secondary" onclick="showView('flashcards')">Flashcards</button>
+      <button class="btn btn-secondary" onclick="showView('calculator')">Formula Sheet</button>
+    </div>
+  </div>
+</section>
+
+<!-- TOPIC CARDS -->
+<main>
+<div class="section-header">
+  <h2>Explore Every Topic</h2>
+  <p>Click any card to jump to that section. Your progress saves automatically.</p>
+</div>
+
+<div class="topics-grid" id="topicsGrid">
+  <div class="topic-card" onclick="showView('learn'); openSection('sec-what-are-waves')">
+    <span class="tc-icon">🌊</span>
+    <h3>What Are Waves?</h3>
+    <p>Definitions, energy transfer, and the key ideas behind every wave.</p>
+    <div class="tc-progress" style="width:0%" data-topic="what-are-waves"></div>
+    <div class="tc-badge" data-badge="what-are-waves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+  </div>
+  <div class="topic-card" onclick="showView('learn'); openSection('sec-wave-properties')">
+    <span class="tc-icon">📈</span>
+    <h3>Wave Properties</h3>
+    <p>Amplitude, wavelength, frequency, period, and wave speed.</p>
+    <div class="tc-progress" style="width:0%" data-topic="wave-properties"></div>
+    <div class="tc-badge" data-badge="wave-properties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+  </div>
+  <div class="topic-card" onclick="showView('learn'); openSection('sec-types-waves')">
+    <span class="tc-icon">↕️</span>
+    <h3>Types of Waves</h3>
+    <p>Transverse vs longitudinal — animations, comparisons, and examples.</p>
+    <div class="tc-progress" style="width:0%" data-topic="types-waves"></div>
+    <div class="tc-badge" data-badge="types-waves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+  </div>
+  <div class="topic-card" onclick="showView('learn'); openSection('sec-sound')">
+    <span class="tc-icon">🔊</span>
+    <h3>Sound Waves</h3>
+    <p>How sound travels, pitch, volume, echoes, and ultrasound.</p>
+    <div class="tc-progress" style="width:0%" data-topic="sound"></div>
+    <div class="tc-badge" data-badge="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+  </div>
+  <div class="topic-card" onclick="showView('learn'); openSection('sec-light')">
+    <span class="tc-icon">💡</span>
+    <h3>Light Waves</h3>
+    <p>Reflection, refraction, absorption, and the EM spectrum.</p>
+    <div class="tc-progress" style="width:0%" data-topic="light"></div>
+    <div class="tc-badge" data-badge="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+  </div>
+  <div class="topic-card" onclick="showView('learn'); openSection('sec-em-spectrum')">
+    <span class="tc-icon">🌈</span>
+    <h3>EM Spectrum</h3>
+    <p>Radio to gamma — uses, dangers, and properties of every type.</p>
+    <div class="tc-progress" style="width:0%" data-topic="em-spectrum"></div>
+    <div class="tc-badge" data-badge="em-spectrum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+  </div>
+  <div class="topic-card" onclick="showView('calculator')">
+    <span class="tc-icon">⚡</span>
+    <h3>Wave Calculations</h3>
+    <p>Interactive calculator with step-by-step worked solutions.</p>
+    <div class="tc-progress" style="width:0%" data-topic="calculations"></div>
+    <div class="tc-badge" data-badge="calculations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+  </div>
+  <div class="topic-card" onclick="showView('learn'); openSection('sec-mistakes')">
+    <span class="tc-icon">❌</span>
+    <h3>Common Mistakes</h3>
+    <p>What students get wrong, the correct answers, and how exams test it.</p>
+    <div class="tc-progress" style="width:0%" data-topic="mistakes"></div>
+    <div class="tc-badge" data-badge="mistakes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+  </div>
+</div>
+</main>
+</div>
+
+<!-- LEARN VIEW -->
+<div class="view-section" id="view-learn">
+<main>
+<div class="section-header">
+  <h2>Learn: Waves</h2>
+  <p>Work through each section. Click a header to expand it.</p>
+</div>
+
+<!-- WHAT ARE WAVES -->
+<div class="topic-section" id="sec-what-are-waves">
+  <div class="topic-section-header" onclick="toggleSection(this)">
+    <h3><span class="ts-icon">🌊</span> What Are Waves?</h3>
+    <svg class="ts-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="topic-section-body">
+    <div class="ts-content">
+      <h4>Definition</h4>
+      <p>A <strong>wave</strong> is a disturbance that transfers <strong>energy</strong> from one place to another <strong>without transferring matter</strong>. The particles of the medium vibrate around a fixed point — they don't travel with the wave.</p>
+
+      <div class="info-box">
+        <strong>Key Idea</strong>
+        Think of a Mexican wave in a stadium. Each person stands up and sits down (vibrates), but nobody moves to a different seat. The "wave" moves around the stadium, but the people (matter) stay put. Only the energy of the pattern moves.
+      </div>
+
+      <h4>Energy Transfer</h4>
+      <p>Waves carry energy from a <strong>source</strong> to a <strong>receiver</strong>. When you throw a stone into a pond, ripples spread outward. The water at the edge of the pond eventually moves — that movement was caused by energy transferred through the wave, not by the water near the stone physically travelling there.</p>
+      <ul>
+        <li>A speaker vibrates air particles → your eardrum vibrates → you hear sound</li>
+        <li>Sunlight (electromagnetic waves) travels 150 million km from the Sun to Earth</li>
+        <li>An earthquake sends seismic waves through the Earth's crust</li>
+      </ul>
+
+      <h4>What Is a Medium?</h4>
+      <p>A <strong>medium</strong> is the material a wave travels through. For sound, the medium might be air, water, or steel. For water waves, the medium is water.</p>
+      <p><strong>Mechanical waves</strong> (sound, water, seismic) need a medium. <strong>Electromagnetic waves</strong> (light, radio, X-rays) do not — they can travel through a vacuum, which is why sunlight reaches us through empty space.</p>
+
+      <div class="info-box tip">
+        <strong>Exam Tip</strong>
+        A common exam question: "Why can't sound travel through space?" Because sound is a mechanical wave and needs a medium — space is a vacuum with no particles to vibrate.
+      </div>
+
+      <h4>Everyday Examples</h4>
+      <ul>
+        <li>Water ripples spreading from a dropped pebble</li>
+        <li>Sound waves from your voice reaching a friend's ears</li>
+        <li>Light from a lamp illuminating a room</li>
+        <li>Radio waves carrying music to your phone</li>
+        <li>A vibrating guitar string producing sound</li>
+        <li>Earthquake waves shaking buildings</li>
+      </ul>
+
+      <h4>Common Misconceptions</h4>
+      <div class="mistake-card">
+        <div class="mistake-flow">
+          <div class="mistake-step wrong-thought"><strong>Common belief</strong>"The water in an ocean wave travels forward to the shore."</div>
+          <div class="mistake-arrow">↓</div>
+          <div class="mistake-step correct-thought"><strong>Actually</strong>Water particles move in circles (up, forward, down, back). The wave pattern moves forward, but the water mostly stays in the same place. Objects floating on waves bob up and down — they don't get swept along by the wave itself.</div>
+        </div>
+      </div>
+
+      <div class="mini-quiz" data-quiz="waw-q1">
+        <h5>Quick Check</h5>
+        <p style="font-size:0.9rem; margin-bottom:12px;">What does a wave transfer?</p>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> Matter from one place to another</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">B</span> Energy from one place to another</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> Particles from source to receiver</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> The medium from one place to another</div>
+        <button class="btn btn-primary btn-small quiz-check-btn" onclick="checkQuiz(this)">Check Answer</button>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <button class="btn btn-secondary btn-small" onclick="markComplete('what-are-waves')" style="margin-top:16px;">Mark as Complete ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- WAVE PROPERTIES -->
+<div class="topic-section" id="sec-wave-properties">
+  <div class="topic-section-header" onclick="toggleSection(this)">
+    <h3><span class="ts-icon">📈</span> Wave Properties</h3>
+    <svg class="ts-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="topic-section-body">
+    <div class="ts-content">
+
+      <h4>Interactive Wave Diagram</h4>
+      <p>Adjust the sliders below to see how amplitude, wavelength, and frequency change the shape and behaviour of a transverse wave.</p>
+      <div class="diagram-container">
+        <canvas id="waveCanvas"></canvas>
+        <div class="diagram-controls">
+          <label>Amplitude <input type="range" id="ampSlider" min="10" max="80" value="40" oninput="updateWaveDiagram()"> <span class="value-display" id="ampVal">40</span></label>
+          <label>Wavelength <input type="range" id="wlSlider" min="40" max="200" value="120" oninput="updateWaveDiagram()"> <span class="value-display" id="wlVal">120</span></label>
+          <label>Speed <input type="range" id="speedSlider" min="1" max="10" value="4" oninput="updateWaveDiagram()"> <span class="value-display" id="speedVal">4</span></label>
+        </div>
+      </div>
+
+      <h4>Amplitude</h4>
+      <p>The <strong>amplitude</strong> is the maximum displacement of a point on the wave from its <strong>rest (equilibrium) position</strong>. It's measured in metres (m).</p>
+      <p>Amplitude tells you how much energy the wave carries. A loud sound has a large amplitude; a quiet sound has a small amplitude. A tall ocean wave has a large amplitude; a gentle ripple has a small one.</p>
+      <div class="info-box">
+        <strong>How to measure it</strong>
+        Measure from the rest position (the middle line) to either the peak (crest) or the trough — not from peak to trough. Peak-to-trough distance is <em>twice</em> the amplitude.
+      </div>
+
+      <h4>Wavelength (λ)</h4>
+      <p>The <strong>wavelength</strong> is the distance between two identical, consecutive points on a wave — typically from one crest to the next crest, or one trough to the next. It's measured in metres (m) and represented by the Greek letter lambda (λ).</p>
+      <p>A longer wavelength means the wave is more "stretched out." Radio waves can have wavelengths of hundreds of metres; gamma rays have wavelengths smaller than an atom.</p>
+
+      <h4>Frequency (f)</h4>
+      <p>The <strong>frequency</strong> is the number of complete waves that pass a fixed point every second. It's measured in <strong>hertz (Hz)</strong>, where 1 Hz = 1 wave per second.</p>
+      <p>A violin's high note might be 1,000 Hz (1,000 waves per second). A bass guitar's low note might be 80 Hz. Higher frequency = higher pitch for sound.</p>
+
+      <h4>Period (T)</h4>
+      <p>The <strong>period</strong> is the time it takes for one complete wave to pass a fixed point. It's measured in seconds (s).</p>
+      <div class="formula-display">T = 1 / f</div>
+      <p>Period and frequency are reciprocals: if f = 5 Hz, then T = 1/5 = 0.2 seconds. If T = 0.01 s, then f = 1/0.01 = 100 Hz.</p>
+
+      <h4>Wave Speed (v)</h4>
+      <p>The <strong>wave speed</strong> is how fast the wave pattern moves through the medium. It's measured in metres per second (m/s).</p>
+      <div class="formula-display">v = f × λ</div>
+      <p>This is the wave equation. It links all three quantities: if you know any two, you can calculate the third.</p>
+
+      <div class="info-box tip">
+        <strong>Exam Tip</strong>
+        When using v = f × λ, always check your units. Frequency must be in Hz, wavelength in metres, and speed in m/s. If wavelength is given in cm, convert to metres first (divide by 100).
+      </div>
+
+      <h4>Worked Example</h4>
+      <div class="info-box">
+        <strong>Question:</strong> A wave has a frequency of 200 Hz and a wavelength of 1.5 m. Calculate its speed.<br><br>
+        <strong>v</strong> = f × λ<br>
+        <strong>v</strong> = 200 × 1.5<br>
+        <strong>v = 300 m/s</strong>
+      </div>
+
+      <div class="mini-quiz" data-quiz="wp-q1">
+        <h5>Quick Check</h5>
+        <p style="font-size:0.9rem; margin-bottom:12px;">A wave has a frequency of 50 Hz and a wavelength of 4 m. What is its speed?</p>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> 12.5 m/s</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">B</span> 200 m/s</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> 54 m/s</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> 46 m/s</div>
+        <button class="btn btn-primary btn-small quiz-check-btn" onclick="checkQuiz(this)">Check Answer</button>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="mini-quiz" data-quiz="wp-q2">
+        <h5>Quick Check</h5>
+        <p style="font-size:0.9rem; margin-bottom:12px;">What is the period of a wave with a frequency of 250 Hz?</p>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> 250 s</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">B</span> 0.25 s</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">C</span> 0.004 s</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> 4 s</div>
+        <button class="btn btn-primary btn-small quiz-check-btn" onclick="checkQuiz(this)">Check Answer</button>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <button class="btn btn-secondary btn-small" onclick="markComplete('wave-properties')" style="margin-top:16px;">Mark as Complete ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- TYPES OF WAVES -->
+<div class="topic-section" id="sec-types-waves">
+  <div class="topic-section-header" onclick="toggleSection(this)">
+    <h3><span class="ts-icon">↕️</span> Types of Waves</h3>
+    <svg class="ts-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="topic-section-body">
+    <div class="ts-content">
+      <p>All waves fall into one of two categories based on how their particles vibrate relative to the direction the wave travels.</p>
+
+      <h4>Transverse Waves</h4>
+      <p>In a <strong>transverse wave</strong>, the particles vibrate <strong>perpendicular</strong> (at right angles) to the direction the wave travels.</p>
+      <p>Picture shaking a rope up and down — the wave travels horizontally along the rope, but each point on the rope moves up and down. That perpendicular motion is what makes it transverse.</p>
+
+      <div class="diagram-container">
+        <canvas id="transverseCanvas"></canvas>
+        <p style="text-align:center; font-size:0.78rem; color:var(--text-tertiary); margin-top:8px;">Animated: particles move up and down while the wave moves right →</p>
+      </div>
+
+      <p><strong>Examples of transverse waves:</strong></p>
+      <ul>
+        <li>Light and all electromagnetic waves</li>
+        <li>Water surface waves (particles move in circles, but the surface motion is mainly up-down)</li>
+        <li>Waves on a string or rope</li>
+        <li>S-waves (secondary seismic waves) in earthquakes</li>
+      </ul>
+
+      <h4>Longitudinal Waves</h4>
+      <p>In a <strong>longitudinal wave</strong>, the particles vibrate <strong>parallel</strong> to the direction the wave travels — they bunch together (compressions) and spread apart (rarefactions) along the direction of travel.</p>
+      <p>Imagine pushing and pulling a slinky spring along its length. The coils cluster together where you pushed (compression), then spread apart (rarefaction), and this pattern ripples down the spring.</p>
+
+      <div class="diagram-container">
+        <canvas id="longitudinalCanvas"></canvas>
+        <p style="text-align:center; font-size:0.78rem; color:var(--text-tertiary); margin-top:8px;">Animated: particles move left and right while the wave moves right →</p>
+      </div>
+
+      <p><strong>Examples of longitudinal waves:</strong></p>
+      <ul>
+        <li>Sound waves in air, water, or solids</li>
+        <li>P-waves (primary seismic waves) in earthquakes</li>
+        <li>Ultrasound waves used in medical imaging</li>
+        <li>Compression waves in a slinky spring</li>
+      </ul>
+
+      <h4>Comparison Table</h4>
+      <table class="comparison-table">
+        <tr><th>Feature</th><th>Transverse</th><th>Longitudinal</th></tr>
+        <tr><td>Particle motion</td><td>Perpendicular to wave direction</td><td>Parallel to wave direction</td></tr>
+        <tr><td>Has crests &amp; troughs</td><td>Yes</td><td>No — has compressions &amp; rarefactions</td></tr>
+        <tr><td>Can travel through a vacuum</td><td>Only EM waves can</td><td>No</td></tr>
+        <tr><td>Examples</td><td>Light, rope waves, S-waves</td><td>Sound, P-waves, slinky</td></tr>
+        <tr><td>Can be polarised</td><td>Yes</td><td>No</td></tr>
+      </table>
+
+      <div class="info-box tip">
+        <strong>Exam Tip</strong>
+        To remember the difference: <strong>Trans</strong>verse = <strong>T</strong>hink <strong>T</strong>-shape (perpendicular). <strong>L</strong>ongitudinal = particles move a<strong>l</strong>ong the wave direction.
+      </div>
+
+      <div class="mini-quiz" data-quiz="tw-q1">
+        <h5>Quick Check</h5>
+        <p style="font-size:0.9rem; margin-bottom:12px;">Which of these is a longitudinal wave?</p>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> Light</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">B</span> Sound</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> Water surface waves</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> Waves on a string</div>
+        <button class="btn btn-primary btn-small quiz-check-btn" onclick="checkQuiz(this)">Check Answer</button>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <button class="btn btn-secondary btn-small" onclick="markComplete('types-waves')" style="margin-top:16px;">Mark as Complete ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- SOUND WAVES -->
+<div class="topic-section" id="sec-sound">
+  <div class="topic-section-header" onclick="toggleSection(this)">
+    <h3><span class="ts-icon">🔊</span> Sound Waves</h3>
+    <svg class="ts-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="topic-section-body">
+    <div class="ts-content">
+      <h4>How Sound Travels</h4>
+      <p>Sound is a <strong>longitudinal, mechanical wave</strong>. A vibrating object (like a speaker cone or vocal cord) pushes air particles together and pulls them apart. These compressions and rarefactions ripple outward from the source, carrying energy to your ear.</p>
+      <p>Sound needs a medium — it travels through solids, liquids, and gases, but not through a vacuum. Sound travels fastest through solids (particles are closest together) and slowest through gases.</p>
+
+      <table class="comparison-table">
+        <tr><th>Medium</th><th>Speed of sound (approx.)</th></tr>
+        <tr><td>Air (20°C)</td><td>340 m/s</td></tr>
+        <tr><td>Water</td><td>1,500 m/s</td></tr>
+        <tr><td>Steel</td><td>6,000 m/s</td></tr>
+      </table>
+
+      <h4>Compressions and Rarefactions</h4>
+      <p>A <strong>compression</strong> is where particles are pushed close together — a region of high pressure. A <strong>rarefaction</strong> is where particles are spread apart — a region of low pressure. One compression + one rarefaction = one complete wave.</p>
+
+      <h4>Pitch</h4>
+      <p><strong>Pitch</strong> is how high or low a sound seems. It is determined by the <strong>frequency</strong> of the sound wave.</p>
+      <ul>
+        <li>High frequency → high pitch (e.g., a whistle, a piccolo)</li>
+        <li>Low frequency → low pitch (e.g., a bass drum, thunder)</li>
+      </ul>
+      <p>Humans can hear frequencies between roughly <strong>20 Hz and 20,000 Hz</strong>. This range is called the <em>audible range</em>.</p>
+
+      <h4>Volume (Loudness)</h4>
+      <p><strong>Volume</strong> depends on the <strong>amplitude</strong> of the sound wave.</p>
+      <ul>
+        <li>Large amplitude → loud sound (more energy)</li>
+        <li>Small amplitude → quiet sound (less energy)</li>
+      </ul>
+
+      <h4>Echoes</h4>
+      <p>An <strong>echo</strong> is a <strong>reflection of sound</strong>. When sound waves hit a hard, flat surface (like a cliff or a wall), they bounce back. If the reflected sound reaches your ear more than about 0.1 seconds after the original, you perceive it as a separate sound — an echo.</p>
+      <div class="info-box">
+        <strong>Uses of echoes</strong>
+        Sonar in ships: a pulse of sound is sent downward, bounces off the seabed, and the time taken for the echo to return is used to calculate depth. (distance = speed × time / 2 — divide by 2 because the sound travels there and back.)
+      </div>
+
+      <h4>Ultrasound</h4>
+      <p><strong>Ultrasound</strong> is sound with a frequency <strong>above 20,000 Hz</strong> — above the human hearing range.</p>
+      <ul>
+        <li><strong>Medical imaging:</strong> ultrasound scans during pregnancy use reflections of ultrasound waves to build images of a baby</li>
+        <li><strong>Industrial testing:</strong> detecting cracks inside metal structures</li>
+        <li><strong>Sonar:</strong> submarines and fishing boats use ultrasound to detect objects underwater</li>
+        <li><strong>Cleaning:</strong> ultrasonic baths clean jewellery and surgical instruments</li>
+      </ul>
+
+      <div class="info-box tip">
+        <strong>Exam Tip</strong>
+        Ultrasound is preferred over X-rays for foetal imaging because it doesn't use ionising radiation, making it safer for the developing baby.
+      </div>
+
+      <div class="mini-quiz" data-quiz="sw-q1">
+        <h5>Quick Check</h5>
+        <p style="font-size:0.9rem; margin-bottom:12px;">What determines the pitch of a sound?</p>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> Amplitude</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">B</span> Frequency</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> Wavelength</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> Wave speed</div>
+        <button class="btn btn-primary btn-small quiz-check-btn" onclick="checkQuiz(this)">Check Answer</button>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <button class="btn btn-secondary btn-small" onclick="markComplete('sound')" style="margin-top:16px;">Mark as Complete ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHT WAVES -->
+<div class="topic-section" id="sec-light">
+  <div class="topic-section-header" onclick="toggleSection(this)">
+    <h3><span class="ts-icon">💡</span> Light Waves</h3>
+    <svg class="ts-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="topic-section-body">
+    <div class="ts-content">
+      <p>Light is a <strong>transverse, electromagnetic wave</strong>. It travels at approximately <strong>300,000,000 m/s</strong> (3 × 10⁸ m/s) in a vacuum — the fastest speed anything can travel.</p>
+
+      <h4>Reflection</h4>
+      <p>When light hits a smooth, shiny surface (like a mirror), it <strong>bounces off</strong>. The law of reflection states:</p>
+      <div class="formula-display">Angle of incidence = Angle of reflection</div>
+      <p>Both angles are measured from the <strong>normal</strong> — an imaginary line perpendicular to the surface at the point where the light hits.</p>
+      <ul>
+        <li><strong>Specular reflection:</strong> smooth surfaces → clear reflected image (mirrors)</li>
+        <li><strong>Diffuse reflection:</strong> rough surfaces → light scatters in many directions (paper, walls)</li>
+      </ul>
+
+      <h4>Refraction</h4>
+      <p><strong>Refraction</strong> is the bending of light when it passes from one medium into another (e.g., air into glass). It happens because light changes speed when moving between materials of different densities.</p>
+      <ul>
+        <li>Light entering a <strong>denser</strong> medium (air → glass) <strong>slows down</strong> and bends <strong>towards</strong> the normal</li>
+        <li>Light entering a <strong>less dense</strong> medium (glass → air) <strong>speeds up</strong> and bends <strong>away from</strong> the normal</li>
+      </ul>
+      <p>Refraction is why a straw in a glass of water looks bent at the surface, and why swimming pools look shallower than they actually are.</p>
+
+      <div class="info-box">
+        <strong>Real-world application</strong>
+        Lenses in glasses and cameras work by refracting light. A convex lens converges light to a focal point; a concave lens diverges it.
+      </div>
+
+      <h4>Absorption</h4>
+      <p>When light hits a surface and is <strong>absorbed</strong>, the light energy is converted into <strong>heat</strong> (thermal energy). Dark-coloured and matt surfaces absorb more light; light-coloured and shiny surfaces reflect more.</p>
+      <p>This is why wearing a black shirt on a sunny day makes you feel hotter — the dark fabric absorbs more light energy and converts it to heat.</p>
+
+      <h4>Why We See Colours</h4>
+      <p>White light is made up of all the colours of the visible spectrum. When white light hits an object:</p>
+      <ul>
+        <li>A red apple absorbs all colours except red — it reflects red light to your eyes</li>
+        <li>A white object reflects all colours</li>
+        <li>A black object absorbs all colours (and reflects almost none)</li>
+      </ul>
+
+      <div class="mini-quiz" data-quiz="lw-q1">
+        <h5>Quick Check</h5>
+        <p style="font-size:0.9rem; margin-bottom:12px;">When light travels from air into glass, what happens?</p>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> It speeds up and bends away from the normal</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">B</span> It slows down and bends towards the normal</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> It stays the same speed and doesn't bend</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> It speeds up and bends towards the normal</div>
+        <button class="btn btn-primary btn-small quiz-check-btn" onclick="checkQuiz(this)">Check Answer</button>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <button class="btn btn-secondary btn-small" onclick="markComplete('light')" style="margin-top:16px;">Mark as Complete ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- EM SPECTRUM -->
+<div class="topic-section" id="sec-em-spectrum">
+  <div class="topic-section-header" onclick="toggleSection(this)">
+    <h3><span class="ts-icon">🌈</span> Electromagnetic Spectrum</h3>
+    <svg class="ts-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="topic-section-body">
+    <div class="ts-content">
+      <p>The <strong>electromagnetic (EM) spectrum</strong> is the complete range of electromagnetic waves, arranged by wavelength and frequency. All EM waves travel at the speed of light (3 × 10⁸ m/s) in a vacuum, are transverse, and don't need a medium.</p>
+
+      <h4>The Spectrum</h4>
+      <p>Click each band to learn more. Arranged from longest wavelength / lowest frequency to shortest wavelength / highest frequency:</p>
+
+      <div class="em-spectrum-bar">
+        <div class="em-band radio" onclick="showEM('radio')">Radio</div>
+        <div class="em-band micro" onclick="showEM('micro')">Micro&shy;waves</div>
+        <div class="em-band infrared" onclick="showEM('infrared')">Infrared</div>
+        <div class="em-band visible" onclick="showEM('visible')">Visible</div>
+        <div class="em-band uv" onclick="showEM('uv')">UV</div>
+        <div class="em-band xray" onclick="showEM('xray')">X-rays</div>
+        <div class="em-band gamma" onclick="showEM('gamma')">Gamma</div>
+      </div>
+
+      <div class="em-detail-card active" id="em-radio">
+        <h4 style="color:#8B5CF6">Radio Waves</h4>
+        <p><strong>Wavelength:</strong> &gt; 1 m (can be km long) &nbsp;|&nbsp; <strong>Frequency:</strong> lowest in the EM spectrum</p>
+        <p><strong>Uses:</strong> TV and radio broadcasting, Bluetooth, WiFi, mobile phone signals, MRI scanners in hospitals</p>
+        <p><strong>Dangers:</strong> Generally considered safe at normal exposure levels</p>
+        <p><strong>Memory trick:</strong> <em>"Radio waves are the longest and laziest — low energy, long wavelength, like a chill radio DJ."</em></p>
+      </div>
+      <div class="em-detail-card" id="em-micro">
+        <h4 style="color:#3B82F6">Microwaves</h4>
+        <p><strong>Wavelength:</strong> 1 mm – 1 m &nbsp;|&nbsp; <strong>Frequency:</strong> higher than radio</p>
+        <p><strong>Uses:</strong> Microwave ovens (heat food by vibrating water molecules), satellite communications, mobile phones, radar</p>
+        <p><strong>Dangers:</strong> Can cause internal heating of body tissues</p>
+        <p><strong>Memory trick:</strong> <em>"Micro = small radio waves. They cook food and carry your texts."</em></p>
+      </div>
+      <div class="em-detail-card" id="em-infrared">
+        <h4 style="color:#EF4444">Infrared (IR)</h4>
+        <p><strong>Wavelength:</strong> 700 nm – 1 mm &nbsp;|&nbsp; <strong>Frequency:</strong> higher than microwaves</p>
+        <p><strong>Uses:</strong> TV remote controls, thermal imaging cameras, heating (toasters, heat lamps), fibre optic communication</p>
+        <p><strong>Dangers:</strong> Can cause skin burns</p>
+        <p><strong>Memory trick:</strong> <em>"Infra-RED — think heat. Anything warm emits infrared. You're emitting it right now."</em></p>
+      </div>
+      <div class="em-detail-card" id="em-visible">
+        <h4 style="background:linear-gradient(90deg,#EF4444,#F97316,#EAB308,#22C55E,#3B82F6,#8B5CF6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Visible Light</h4>
+        <p><strong>Wavelength:</strong> 400 nm – 700 nm &nbsp;|&nbsp; <strong>Frequency:</strong> middle of the EM spectrum</p>
+        <p><strong>Colours (long → short wavelength):</strong> Red, Orange, Yellow, Green, Blue, Indigo, Violet (ROY G. BIV)</p>
+        <p><strong>Uses:</strong> Seeing! Also photography, fibre optic data, laser surgery</p>
+        <p><strong>Memory trick:</strong> <em>"The only part of the spectrum your eyes can detect. Red has the longest wavelength, violet the shortest."</em></p>
+      </div>
+      <div class="em-detail-card" id="em-uv">
+        <h4 style="color:#7C3AED">Ultraviolet (UV)</h4>
+        <p><strong>Wavelength:</strong> 10 nm – 400 nm &nbsp;|&nbsp; <strong>Frequency:</strong> higher than visible</p>
+        <p><strong>Uses:</strong> Security markings on banknotes, detecting forged documents, sterilising water, fluorescent lights, tanning beds</p>
+        <p><strong>Dangers:</strong> Causes sunburn, premature skin ageing, and can lead to skin cancer. Can also damage eyes.</p>
+        <p><strong>Memory trick:</strong> <em>"Ultra-VIOLET — just beyond violet. The Sun's 'burn you' rays. Wear sunscreen."</em></p>
+      </div>
+      <div class="em-detail-card" id="em-xray">
+        <h4 style="color:#6366F1">X-rays</h4>
+        <p><strong>Wavelength:</strong> 0.01 nm – 10 nm &nbsp;|&nbsp; <strong>Frequency:</strong> very high</p>
+        <p><strong>Uses:</strong> Medical imaging (bones and teeth), airport security scanners, detecting structural faults in buildings</p>
+        <p><strong>Dangers:</strong> Ionising radiation — can damage cells and DNA, potentially causing cancer. Lead shielding is used to protect patients and staff.</p>
+        <p><strong>Memory trick:</strong> <em>"X-rays see through you — literally. They pass through soft tissue but are absorbed by dense bone."</em></p>
+      </div>
+      <div class="em-detail-card" id="em-gamma">
+        <h4 style="color:#818CF8">Gamma Rays (γ)</h4>
+        <p><strong>Wavelength:</strong> &lt; 0.01 nm &nbsp;|&nbsp; <strong>Frequency:</strong> highest in the EM spectrum</p>
+        <p><strong>Uses:</strong> Sterilising medical equipment, killing cancer cells (radiotherapy), detecting nuclear leaks</p>
+        <p><strong>Dangers:</strong> Most penetrating and dangerous — can cause serious cell damage, mutations, and cancer with high exposure</p>
+        <p><strong>Memory trick:</strong> <em>"Gamma = greatest energy, greatest danger. The Hulk was made by gamma rays — that should tell you something."</em></p>
+      </div>
+
+      <div class="info-box">
+        <strong>Key Pattern</strong>
+        As you go from radio → gamma: wavelength decreases, frequency increases, energy increases, and danger generally increases. All EM waves travel at the same speed in a vacuum.
+      </div>
+
+      <div class="mini-quiz" data-quiz="em-q1">
+        <h5>Quick Check</h5>
+        <p style="font-size:0.9rem; margin-bottom:12px;">Which EM wave has the highest frequency?</p>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> Radio waves</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">B</span> Microwaves</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> X-rays</div>
+        <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">D</span> Gamma rays</div>
+        <button class="btn btn-primary btn-small quiz-check-btn" onclick="checkQuiz(this)">Check Answer</button>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <button class="btn btn-secondary btn-small" onclick="markComplete('em-spectrum')" style="margin-top:16px;">Mark as Complete ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- COMMON MISTAKES -->
+<div class="topic-section" id="sec-mistakes">
+  <div class="topic-section-header" onclick="toggleSection(this)">
+    <h3><span class="ts-icon">❌</span> Common Mistakes</h3>
+    <svg class="ts-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="topic-section-body">
+    <div class="ts-content">
+      <p>These are the errors examiners see most often. Learn what's wrong and why, and you'll pick up marks other students drop.</p>
+
+      <div class="mistake-card">
+        <div class="mistake-flow">
+          <div class="mistake-step wrong-thought"><strong>Students often think</strong>"Waves carry matter from one place to another."</div>
+          <div class="mistake-arrow">↓</div>
+          <div class="mistake-step correct-thought"><strong>Correct explanation</strong>Waves transfer energy, not matter. Particles in the medium vibrate around fixed positions — they don't travel with the wave.</div>
+          <div class="mistake-arrow">↓</div>
+          <div class="mistake-step exam-note"><strong>How examiners test this</strong>"Explain why a ball floating on a lake moves up and down but does not move towards the shore as waves pass." They want you to say the wave transfers energy, not matter.</div>
+        </div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-flow">
+          <div class="mistake-step wrong-thought"><strong>Students often think</strong>"Amplitude is measured from crest to trough."</div>
+          <div class="mistake-arrow">↓</div>
+          <div class="mistake-step correct-thought"><strong>Correct explanation</strong>Amplitude is measured from the rest position to the crest (or rest position to trough). The crest-to-trough distance is twice the amplitude.</div>
+          <div class="mistake-arrow">↓</div>
+          <div class="mistake-step exam-note"><strong>How examiners test this</strong>They'll give a wave diagram and ask you to label or calculate the amplitude. If you measure crest-to-trough and don't halve it, you'll lose the mark.</div>
+        </div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-flow">
+          <div class="mistake-step wrong-thought"><strong>Students often think</strong>"Higher frequency means higher speed."</div>
+          <div class="mistake-arrow">↓</div>
+          <div class="mistake-step correct-thought"><strong>Correct explanation</strong>Frequency and speed are independent for a given medium. The speed of a wave depends on the medium, not the frequency. If frequency increases and speed stays constant, wavelength decreases (v = f × λ).</div>
+          <div class="mistake-arrow">↓</div>
+          <div class="mistake-step exam-note"><strong>How examiners test this</strong>"A sound wave's frequency is doubled. Describe what happens to its wavelength and speed." Speed stays the same (same medium); wavelength halves.</div>
+        </div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-flow">
+          <div class="mistake-step wrong-thought"><strong>Students often think</strong>"Sound can travel through space."</div>
+          <div class="mistake-arrow">↓</div>
+          <div class="mistake-step correct-thought"><strong>Correct explanation</strong>Sound is a mechanical wave — it needs a medium (particles) to travel through. Space is a vacuum with no particles, so sound cannot travel through it.</div>
+          <div class="mistake-arrow">↓</div>
+          <div class="mistake-step exam-note"><strong>How examiners test this</strong>"Explain why astronauts outside the space station cannot hear each other without radios." Key phrase: "sound needs a medium to travel through."</div>
+        </div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-flow">
+          <div class="mistake-step wrong-thought"><strong>Students often think</strong>"All EM waves are dangerous."</div>
+          <div class="mistake-arrow">↓</div>
+          <div class="mistake-step correct-thought"><strong>Correct explanation</strong>Lower-energy EM waves (radio, visible light) are generally safe at normal levels. Higher-energy waves (UV, X-rays, gamma) are ionising and can be harmful — but the danger depends on the type and level of exposure.</div>
+          <div class="mistake-arrow">↓</div>
+          <div class="mistake-step exam-note"><strong>How examiners test this</strong>"Compare the dangers of radio waves and gamma rays." They want you to discuss ionising vs non-ionising, and link danger to energy/frequency.</div>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary btn-small" onclick="markComplete('mistakes')" style="margin-top:16px;">Mark as Complete ✓</button>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- CALCULATOR VIEW -->
+<div class="view-section" id="view-calculator">
+<main>
+<div class="section-header">
+  <h2>Wave Calculations</h2>
+  <p>Enter any two values and the calculator will solve for the third, showing every step.</p>
+</div>
+
+<div class="formula-grid">
+  <div class="formula-card"><div class="fc-name">Wave Equation</div><div class="fc-formula">v = f × λ</div><div class="fc-desc">speed = frequency × wavelength</div></div>
+  <div class="formula-card"><div class="fc-name">Period</div><div class="fc-formula">T = 1 / f</div><div class="fc-desc">period = 1 / frequency</div></div>
+  <div class="formula-card"><div class="fc-name">Frequency</div><div class="fc-formula">f = 1 / T</div><div class="fc-desc">frequency = 1 / period</div></div>
+  <div class="formula-card"><div class="fc-name">Rearranged</div><div class="fc-formula">λ = v / f</div><div class="fc-desc">wavelength = speed / frequency</div></div>
+  <div class="formula-card"><div class="fc-name">Rearranged</div><div class="fc-formula">f = v / λ</div><div class="fc-desc">frequency = speed / wavelength</div></div>
+</div>
+
+<div class="calculator-container">
+  <div class="calc-tabs">
+    <button class="calc-tab active" onclick="switchCalc('speed')">Find Speed</button>
+    <button class="calc-tab" onclick="switchCalc('freq')">Find Frequency</button>
+    <button class="calc-tab" onclick="switchCalc('wl')">Find Wavelength</button>
+    <button class="calc-tab" onclick="switchCalc('period')">Find Period</button>
+  </div>
+
+  <div class="calc-body active" id="calc-speed">
+    <div class="calc-inputs">
+      <div class="calc-input-group"><label>Frequency (Hz)</label><input type="number" id="cs-freq" placeholder="e.g. 500"></div>
+      <div class="calc-input-group"><label>Wavelength (m)</label><input type="number" id="cs-wl" placeholder="e.g. 0.68"></div>
+    </div>
+    <button class="btn btn-primary" onclick="calculate('speed')">Calculate Speed</button>
+    <div class="calc-result" id="cr-speed"></div>
+  </div>
+
+  <div class="calc-body" id="calc-freq">
+    <div class="calc-inputs">
+      <div class="calc-input-group"><label>Wave Speed (m/s)</label><input type="number" id="cf-speed" placeholder="e.g. 340"></div>
+      <div class="calc-input-group"><label>Wavelength (m)</label><input type="number" id="cf-wl" placeholder="e.g. 0.68"></div>
+    </div>
+    <button class="btn btn-primary" onclick="calculate('freq')">Calculate Frequency</button>
+    <div class="calc-result" id="cr-freq"></div>
+  </div>
+
+  <div class="calc-body" id="calc-wl">
+    <div class="calc-inputs">
+      <div class="calc-input-group"><label>Wave Speed (m/s)</label><input type="number" id="cw-speed" placeholder="e.g. 340"></div>
+      <div class="calc-input-group"><label>Frequency (Hz)</label><input type="number" id="cw-freq" placeholder="e.g. 500"></div>
+    </div>
+    <button class="btn btn-primary" onclick="calculate('wl')">Calculate Wavelength</button>
+    <div class="calc-result" id="cr-wl"></div>
+  </div>
+
+  <div class="calc-body" id="calc-period">
+    <div class="calc-inputs">
+      <div class="calc-input-group"><label>Frequency (Hz)</label><input type="number" id="cp-freq" placeholder="e.g. 500"></div>
+    </div>
+    <button class="btn btn-primary" onclick="calculate('period')">Calculate Period</button>
+    <div class="calc-result" id="cr-period"></div>
+  </div>
+</div>
+
+<div class="section-header" style="margin-top:40px;">
+  <h2>Worked Examples</h2>
+</div>
+
+<div class="question-block">
+  <div class="q-number">Worked Example 1</div>
+  <div class="q-text">A sound wave in air has a frequency of 256 Hz. The speed of sound in air is 340 m/s. Calculate the wavelength.</div>
+  <div class="info-box">
+    <strong>Solution</strong><br>
+    Formula: λ = v / f<br>
+    λ = 340 / 256<br>
+    <strong>λ = 1.33 m (to 3 s.f.)</strong>
+  </div>
+</div>
+
+<div class="question-block">
+  <div class="q-number">Worked Example 2</div>
+  <div class="q-text">A wave has a period of 0.02 seconds. Calculate its frequency, and then its speed if the wavelength is 6.8 m.</div>
+  <div class="info-box">
+    <strong>Solution</strong><br>
+    Step 1: f = 1 / T = 1 / 0.02 = <strong>50 Hz</strong><br>
+    Step 2: v = f × λ = 50 × 6.8 = <strong>340 m/s</strong>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- FLASHCARDS VIEW -->
+<div class="view-section" id="view-flashcards">
+<main>
+<div class="section-header">
+  <h2>Memory Hub</h2>
+  <p>Click a card to flip it. Use the arrows to navigate, or shuffle for a random order.</p>
+</div>
+
+<div class="flashcard-container">
+  <div class="flashcard-controls">
+    <div class="flashcard-counter" id="fcCounter">Card 1 of 20</div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-secondary btn-small" onclick="shuffleFlashcards()">Shuffle</button>
+      <button class="btn btn-secondary btn-small" onclick="resetFlashcards()">Reset</button>
+    </div>
+  </div>
+
+  <div class="flashcard-wrapper" onclick="flipFlashcard()">
+    <div class="flashcard" id="flashcard">
+      <div class="flashcard-face flashcard-front">
+        <div class="fc-label">Definition</div>
+        <div class="fc-term" id="fcTerm">Loading...</div>
+        <div class="fc-hint">Click to reveal answer</div>
+      </div>
+      <div class="flashcard-face flashcard-back">
+        <div class="fc-label">Answer</div>
+        <div class="fc-def" id="fcDef">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flashcard-nav">
+    <button class="fc-nav-btn" onclick="prevFlashcard()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <button class="fc-nav-btn" onclick="nextFlashcard()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg></button>
+  </div>
+</div>
+</main>
+</div>
+
+<!-- PRACTICE VIEW -->
+<div class="view-section" id="view-practice">
+<main>
+<div class="section-header">
+  <h2>Practice Questions</h2>
+  <p>Test yourself across different question types. Answers are revealed after you submit.</p>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchPracticeTab('mcq')">Multiple Choice</button>
+  <button class="tab-btn" onclick="switchPracticeTab('short')">Short Answer</button>
+  <button class="tab-btn" onclick="switchPracticeTab('long')">Long Answer</button>
+  <button class="tab-btn" onclick="switchPracticeTab('challenge')">Challenge</button>
+</div>
+
+<div id="practice-mcq" class="practice-tab active" style="display:block">
+  <div class="mini-quiz" data-quiz="pq-m1">
+    <h5>Question 1</h5>
+    <p style="font-size:0.9rem;margin-bottom:12px">Which of the following is an example of a transverse wave?</p>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> Sound travelling through air</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">B</span> Light from a torch</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> Ultrasound in a medical scan</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> A compression wave in a slinky</div>
+    <button class="btn btn-primary btn-small quiz-check-btn" onclick="checkQuiz(this)">Check</button>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="mini-quiz" data-quiz="pq-m2">
+    <h5>Question 2</h5>
+    <p style="font-size:0.9rem;margin-bottom:12px">A wave has a frequency of 100 Hz and travels at 1,500 m/s. What is its wavelength?</p>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> 150,000 m</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">B</span> 15 m</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> 0.067 m</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> 1,400 m</div>
+    <button class="btn btn-primary btn-small quiz-check-btn" onclick="checkQuiz(this)">Check</button>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="mini-quiz" data-quiz="pq-m3">
+    <h5>Question 3</h5>
+    <p style="font-size:0.9rem;margin-bottom:12px">Which type of electromagnetic radiation is used in TV remote controls?</p>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> Microwaves</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">B</span> Ultraviolet</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">C</span> Infrared</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> Radio waves</div>
+    <button class="btn btn-primary btn-small quiz-check-btn" onclick="checkQuiz(this)">Check</button>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="mini-quiz" data-quiz="pq-m4">
+    <h5>Question 4</h5>
+    <p style="font-size:0.9rem;margin-bottom:12px">What happens to the loudness of a sound if the amplitude of the wave is increased?</p>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">A</span> The sound gets louder</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">B</span> The pitch increases</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> The sound gets quieter</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> The frequency increases</div>
+    <button class="btn btn-primary btn-small quiz-check-btn" onclick="checkQuiz(this)">Check</button>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="mini-quiz" data-quiz="pq-m5">
+    <h5>Question 5</h5>
+    <p style="font-size:0.9rem;margin-bottom:12px">Which EM wave is most commonly used for sterilising medical equipment?</p>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> Radio waves</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">B</span> Visible light</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> Infrared</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">D</span> Gamma rays</div>
+    <button class="btn btn-primary btn-small quiz-check-btn" onclick="checkQuiz(this)">Check</button>
+    <div class="quiz-feedback"></div>
+  </div>
+</div>
+
+<div id="practice-short" class="practice-tab" style="display:none">
+  <div class="question-block">
+    <div class="q-number">Question 1</div>
+    <div class="q-text">Define the term 'wavelength'.</div>
+    <div class="q-marks">[2 marks]</div>
+    <textarea placeholder="Type your answer here..."></textarea>
+    <button class="btn btn-primary btn-small" onclick="revealAnswer(this)" style="margin-top:10px">Show Model Answer</button>
+    <div class="answer-reveal"><strong>Model answer:</strong> Wavelength is the distance between two identical consecutive points on a wave (1), for example from one crest to the next crest (1).</div>
+  </div>
+  <div class="question-block">
+    <div class="q-number">Question 2</div>
+    <div class="q-text">Explain why sound cannot travel through a vacuum.</div>
+    <div class="q-marks">[2 marks]</div>
+    <textarea placeholder="Type your answer here..."></textarea>
+    <button class="btn btn-primary btn-small" onclick="revealAnswer(this)" style="margin-top:10px">Show Model Answer</button>
+    <div class="answer-reveal"><strong>Model answer:</strong> Sound is a mechanical wave that requires a medium (particles) to travel through (1). A vacuum contains no particles, so there is nothing to vibrate and pass on the compressions and rarefactions (1).</div>
+  </div>
+  <div class="question-block">
+    <div class="q-number">Question 3</div>
+    <div class="q-text">State two uses of ultrasound.</div>
+    <div class="q-marks">[2 marks]</div>
+    <textarea placeholder="Type your answer here..."></textarea>
+    <button class="btn btn-primary btn-small" onclick="revealAnswer(this)" style="margin-top:10px">Show Model Answer</button>
+    <div class="answer-reveal"><strong>Model answer:</strong> Medical imaging / pre-natal scanning (1). Industrial testing / detecting cracks in metal (1). Also accept: sonar, ultrasonic cleaning.</div>
+  </div>
+  <div class="question-block">
+    <div class="q-number">Question 4</div>
+    <div class="q-text">A wave has a speed of 330 m/s and a wavelength of 1.5 m. Calculate its frequency.</div>
+    <div class="q-marks">[3 marks]</div>
+    <textarea placeholder="Type your answer here..."></textarea>
+    <button class="btn btn-primary btn-small" onclick="revealAnswer(this)" style="margin-top:10px">Show Model Answer</button>
+    <div class="answer-reveal"><strong>Model answer:</strong> f = v / λ (1)<br>f = 330 / 1.5 (1)<br>f = 220 Hz (1)</div>
+  </div>
+</div>
+
+<div id="practice-long" class="practice-tab" style="display:none">
+  <div class="question-block">
+    <div class="q-number">Question 1</div>
+    <div class="q-text">Compare transverse and longitudinal waves. In your answer, describe how the particles move in each type, give an example of each, and explain one key difference between them.</div>
+    <div class="q-marks">[6 marks]</div>
+    <textarea placeholder="Type your answer here..." style="min-height:120px"></textarea>
+    <button class="btn btn-primary btn-small" onclick="revealAnswer(this)" style="margin-top:10px">Show Model Answer</button>
+    <div class="answer-reveal"><strong>Model answer:</strong> In a transverse wave, particles vibrate perpendicular (at right angles) to the direction of wave travel (1). Example: light or waves on a rope (1). In a longitudinal wave, particles vibrate parallel to the direction of wave travel (1). Example: sound waves in air (1). A key difference is that transverse waves have crests and troughs, whereas longitudinal waves have compressions and rarefactions (1). Also, transverse waves can be polarised but longitudinal waves cannot (1).<br><br><strong>Examiner tip:</strong> To get full marks, you need specific vocabulary: "perpendicular", "parallel", "compressions", "rarefactions". Vague language like "up and down" or "side to side" without linking to the direction of travel won't earn the marks.</div>
+  </div>
+  <div class="question-block">
+    <div class="q-number">Question 2</div>
+    <div class="q-text">Describe how an echo is formed and explain how sonar uses echoes to measure the depth of the ocean floor. Include a calculation: a ship sends out a sound pulse that returns after 0.4 seconds. The speed of sound in water is 1,500 m/s.</div>
+    <div class="q-marks">[6 marks]</div>
+    <textarea placeholder="Type your answer here..." style="min-height:120px"></textarea>
+    <button class="btn btn-primary btn-small" onclick="revealAnswer(this)" style="margin-top:10px">Show Model Answer</button>
+    <div class="answer-reveal"><strong>Model answer:</strong> An echo is formed when sound waves reflect off a hard surface (1). In sonar, a pulse of sound is directed towards the ocean floor (1). It reflects off the seabed and returns to the ship. The time taken is measured (1).<br><br>Calculation:<br>Total distance = speed × time = 1500 × 0.4 = 600 m (1)<br>This is the distance there and back, so depth = 600 / 2 (1)<br>Depth = 300 m (1)</div>
+  </div>
+</div>
+
+<div id="practice-challenge" class="practice-tab" style="display:none">
+  <div class="question-block">
+    <div class="q-number">Challenge 1</div>
+    <div class="q-text">A radio station broadcasts at a frequency of 98.5 MHz. All electromagnetic waves travel at 3 × 10⁸ m/s. Calculate the wavelength of the radio wave. Give your answer to 3 significant figures.</div>
+    <div class="q-marks">[3 marks]</div>
+    <textarea placeholder="Type your answer here..."></textarea>
+    <button class="btn btn-primary btn-small" onclick="revealAnswer(this)" style="margin-top:10px">Show Model Answer</button>
+    <div class="answer-reveal"><strong>Model answer:</strong> First convert: 98.5 MHz = 98,500,000 Hz = 9.85 × 10⁷ Hz (1)<br>λ = v / f = (3 × 10⁸) / (9.85 × 10⁷) (1)<br>λ = 3.05 m (to 3 s.f.) (1)</div>
+  </div>
+  <div class="question-block">
+    <div class="q-number">Challenge 2</div>
+    <div class="q-text">Explain why the sky appears blue during the day but red/orange at sunrise and sunset. Use your knowledge of the electromagnetic spectrum and wave behaviour.</div>
+    <div class="q-marks">[4 marks]</div>
+    <textarea placeholder="Type your answer here..." style="min-height:120px"></textarea>
+    <button class="btn btn-primary btn-small" onclick="revealAnswer(this)" style="margin-top:10px">Show Model Answer</button>
+    <div class="answer-reveal"><strong>Model answer:</strong> White light from the Sun contains all visible wavelengths (1). Blue light has a shorter wavelength than red light and is scattered more by particles in the atmosphere (1). During the day, this scattered blue light reaches our eyes from all directions, making the sky appear blue (1). At sunrise/sunset, sunlight travels through more atmosphere. Most blue light is scattered away before it reaches the observer, so longer-wavelength red/orange light dominates (1).</div>
+  </div>
+</div>
+</main>
+</div>
+
+<!-- MOCK TEST VIEW -->
+<div class="view-section" id="view-mocktest">
+<main>
+<div class="section-header">
+  <h2>Mock Test: Waves</h2>
+  <p>A realistic Year 9 test covering everything. Answer all questions, then submit for instant marking.</p>
+</div>
+
+<div id="mockTestQuestions">
+  <div class="mini-quiz" data-quiz="mt-1">
+    <h5>Question 1 — 1 mark</h5>
+    <p style="font-size:0.9rem;margin-bottom:12px">What does a wave transfer from one place to another?</p>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> Matter</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">B</span> Energy</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> Particles</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> Medium</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="mini-quiz" data-quiz="mt-2">
+    <h5>Question 2 — 1 mark</h5>
+    <p style="font-size:0.9rem;margin-bottom:12px">Which quantity is measured in hertz (Hz)?</p>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> Wavelength</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">B</span> Frequency</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> Amplitude</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> Wave speed</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="mini-quiz" data-quiz="mt-3">
+    <h5>Question 3 — 1 mark</h5>
+    <p style="font-size:0.9rem;margin-bottom:12px">In a longitudinal wave, particles vibrate:</p>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> Perpendicular to the wave direction</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">B</span> Parallel to the wave direction</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> In circles</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> They don't vibrate</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="mini-quiz" data-quiz="mt-4">
+    <h5>Question 4 — 1 mark</h5>
+    <p style="font-size:0.9rem;margin-bottom:12px">What is the speed of a wave with frequency 400 Hz and wavelength 0.85 m?</p>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">A</span> 340 m/s</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">B</span> 470.6 m/s</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> 400.85 m/s</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> 399.15 m/s</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="mini-quiz" data-quiz="mt-5">
+    <h5>Question 5 — 1 mark</h5>
+    <p style="font-size:0.9rem;margin-bottom:12px">Which EM wave has the longest wavelength?</p>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> Gamma rays</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">B</span> X-rays</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">C</span> Radio waves</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> Microwaves</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="mini-quiz" data-quiz="mt-6">
+    <h5>Question 6 — 1 mark</h5>
+    <p style="font-size:0.9rem;margin-bottom:12px">When light passes from air into glass, it:</p>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> Speeds up and bends away from the normal</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">B</span> Slows down and bends towards the normal</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> Stops completely</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> Speeds up and bends towards the normal</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="mini-quiz" data-quiz="mt-7">
+    <h5>Question 7 — 1 mark</h5>
+    <p style="font-size:0.9rem;margin-bottom:12px">What determines the pitch of a sound?</p>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> Amplitude</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">B</span> Frequency</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> Speed</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> Wavelength</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="mini-quiz" data-quiz="mt-8">
+    <h5>Question 8 — 1 mark</h5>
+    <p style="font-size:0.9rem;margin-bottom:12px">The period of a wave is 0.005 s. What is its frequency?</p>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> 0.005 Hz</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">B</span> 200 Hz</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> 5 Hz</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> 2,000 Hz</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="mini-quiz" data-quiz="mt-9">
+    <h5>Question 9 — 1 mark</h5>
+    <p style="font-size:0.9rem;margin-bottom:12px">Which of these correctly describes ultrasound?</p>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">A</span> Sound below 20 Hz</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">B</span> Sound above 20,000 Hz</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> Sound between 20 Hz and 20,000 Hz</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> Sound that can travel through a vacuum</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="mini-quiz" data-quiz="mt-10">
+    <h5>Question 10 — 1 mark</h5>
+    <p style="font-size:0.9rem;margin-bottom:12px">The law of reflection states that:</p>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="true"><span class="qo-letter">A</span> Angle of incidence = Angle of reflection</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">B</span> Angle of incidence + Angle of reflection = 90°</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">C</span> Light always reflects at 45°</div>
+    <div class="quiz-option" onclick="selectQuiz(this)" data-correct="false"><span class="qo-letter">D</span> Light bends when it reflects</div>
+    <div class="quiz-feedback"></div>
+  </div>
+
+  <div class="question-block">
+    <div class="q-number">Question 11 — 3 marks</div>
+    <div class="q-text">Explain why sound can travel through water but not through a vacuum.</div>
+    <textarea placeholder="Type your answer here..."></textarea>
+    <button class="btn btn-secondary btn-small" onclick="revealAnswer(this)" style="margin-top:10px">Show Model Answer</button>
+    <div class="answer-reveal"><strong>Model answer:</strong> Sound is a mechanical wave (1). It requires particles to vibrate and pass on compressions and rarefactions (1). Water has particles so sound can travel through it, but a vacuum has no particles so there is nothing to vibrate (1).</div>
+  </div>
+
+  <div class="question-block">
+    <div class="q-number">Question 12 — 3 marks</div>
+    <div class="q-text">A submarine sends out an ultrasound pulse. The echo returns after 0.6 seconds. The speed of sound in seawater is 1,500 m/s. Calculate the distance to the object.</div>
+    <textarea placeholder="Show your working here..."></textarea>
+    <button class="btn btn-secondary btn-small" onclick="revealAnswer(this)" style="margin-top:10px">Show Model Answer</button>
+    <div class="answer-reveal"><strong>Model answer:</strong> Total distance = speed × time = 1500 × 0.6 = 900 m (1)<br>This is the distance there and back (1)<br>Distance to object = 900 / 2 = <strong>450 m</strong> (1)</div>
+  </div>
+
+  <div class="question-block">
+    <div class="q-number">Question 13 — 4 marks</div>
+    <div class="q-text">Compare radio waves and gamma rays in terms of their wavelength, frequency, uses, and dangers.</div>
+    <textarea placeholder="Type your answer here..." style="min-height:120px"></textarea>
+    <button class="btn btn-secondary btn-small" onclick="revealAnswer(this)" style="margin-top:10px">Show Model Answer</button>
+    <div class="answer-reveal"><strong>Model answer:</strong> Radio waves have a long wavelength and low frequency (1), while gamma rays have a very short wavelength and very high frequency (1). Radio waves are used for TV/radio broadcasting and are generally safe (1). Gamma rays are used for sterilising equipment and treating cancer, but they are highly ionising and can cause cell damage and cancer at high exposure (1).</div>
+  </div>
+</div>
+
+<button class="btn btn-primary" onclick="submitMockTest()" style="margin-top:20px; width:100%; justify-content:center;" id="mockSubmitBtn">Submit Mock Test</button>
+
+<div class="score-display" id="mockScore">
+  <div class="sd-score" id="mockScoreVal">0/10</div>
+  <div class="sd-label">Multiple Choice Score</div>
+  <div class="sd-message" id="mockScoreMsg"></div>
+</div>
+
+</main>
+</div>
+
+<!-- QUICK REVISION VIEW -->
+<div class="view-section" id="view-revision">
+<main>
+<div class="section-header">
+  <h2>Quick Revision</h2>
+  <p>Everything you need in one place. Last-minute revision before your test.</p>
+</div>
+
+<div class="revision-grid">
+  <div class="revision-card">
+    <h4>Key Definitions</h4>
+    <ul>
+      <li><strong>Wave:</strong> a disturbance that transfers energy without transferring matter</li>
+      <li><strong>Amplitude:</strong> maximum displacement from rest position (m)</li>
+      <li><strong>Wavelength:</strong> distance between two identical consecutive points (m)</li>
+      <li><strong>Frequency:</strong> number of waves per second (Hz)</li>
+      <li><strong>Period:</strong> time for one complete wave (s)</li>
+      <li><strong>Transverse:</strong> vibration perpendicular to wave direction</li>
+      <li><strong>Longitudinal:</strong> vibration parallel to wave direction</li>
+      <li><strong>Compression:</strong> region of high pressure in a longitudinal wave</li>
+      <li><strong>Rarefaction:</strong> region of low pressure in a longitudinal wave</li>
+    </ul>
+  </div>
+  <div class="revision-card">
+    <h4>Essential Formulae</h4>
+    <ul>
+      <li><strong>v = f × λ</strong> (wave speed = frequency × wavelength)</li>
+      <li><strong>T = 1 / f</strong> (period = 1 / frequency)</li>
+      <li><strong>f = v / λ</strong> (frequency = speed / wavelength)</li>
+      <li><strong>λ = v / f</strong> (wavelength = speed / frequency)</li>
+    </ul>
+  </div>
+  <div class="revision-card">
+    <h4>Sound</h4>
+    <ul>
+      <li>Longitudinal, mechanical wave</li>
+      <li>Needs a medium — can't travel through a vacuum</li>
+      <li>Speed in air ≈ 340 m/s</li>
+      <li>Pitch = frequency, volume = amplitude</li>
+      <li>Ultrasound = above 20,000 Hz</li>
+      <li>Human hearing: 20 Hz – 20,000 Hz</li>
+    </ul>
+  </div>
+  <div class="revision-card">
+    <h4>Light &amp; Reflection</h4>
+    <ul>
+      <li>Transverse, electromagnetic wave</li>
+      <li>Speed = 3 × 10⁸ m/s in vacuum</li>
+      <li>Angle of incidence = angle of reflection</li>
+      <li>Measured from the normal</li>
+      <li>Specular = smooth surface; diffuse = rough</li>
+    </ul>
+  </div>
+  <div class="revision-card">
+    <h4>Refraction Rules</h4>
+    <ul>
+      <li>Light bends when changing medium</li>
+      <li>Air → glass: slows, bends towards normal</li>
+      <li>Glass → air: speeds up, bends away from normal</li>
+      <li>Caused by change in speed</li>
+    </ul>
+  </div>
+  <div class="revision-card">
+    <h4>EM Spectrum Order</h4>
+    <ul>
+      <li><strong>R</strong>adio → <strong>M</strong>icrowaves → <strong>I</strong>nfrared → <strong>V</strong>isible → <strong>U</strong>V → <strong>X</strong>-rays → <strong>G</strong>amma</li>
+      <li>Memory: "Running Mice In Valleys Use X-ray Glasses"</li>
+      <li>↑ wavelength decreases, frequency &amp; energy increase</li>
+      <li>All travel at 3 × 10⁸ m/s in vacuum</li>
+    </ul>
+  </div>
+  <div class="revision-card">
+    <h4>Top Exam Facts</h4>
+    <ul>
+      <li>Waves transfer energy, NOT matter</li>
+      <li>Amplitude is measured from the rest position</li>
+      <li>Higher frequency does NOT mean higher speed</li>
+      <li>Sound can't travel through space</li>
+      <li>All EM waves are transverse</li>
+      <li>Ultrasound is safer than X-rays for foetal imaging</li>
+    </ul>
+  </div>
+  <div class="revision-card">
+    <h4>Last-Minute Checklist</h4>
+    <ul>
+      <li>☐ Can I define all wave properties?</li>
+      <li>☐ Can I use v = f × λ and T = 1/f?</li>
+      <li>☐ Do I know the difference between transverse &amp; longitudinal?</li>
+      <li>☐ Can I order the EM spectrum?</li>
+      <li>☐ Do I know uses &amp; dangers of each EM wave?</li>
+      <li>☐ Can I explain reflection, refraction, absorption?</li>
+      <li>☐ Can I do a sonar/echo calculation?</li>
+      <li>☐ Do I know what determines pitch and volume?</li>
+    </ul>
+  </div>
+</div>
+</main>
+</div>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<footer>
+  Year 9 Physics: Waves — Built for deep understanding and top exam marks.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
